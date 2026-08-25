@@ -1,0 +1,8 @@
+Category,Metric / Group,Count,Percentage
+Total,Total Baseline Samples,656,100.0%
+Project,prj1,384,58.54%
+Project,prj3,272,41.46%
+Response,Responders (yes),331,50.46%
+Response,Non-responders (no),325,49.54%
+Sex,Male (M),344,52.44%
+Sex,Female (F),312,47.56%

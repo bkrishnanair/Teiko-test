@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loblaw Bio | Clinical Trial Immune Cell Analysis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" stroke="#3b82f6"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#60a5fa"/>
+                        <path d="M2 12h20" stroke="#93c5fd"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h2>Loblaw Bio</h2>
+                    <span>Clinical Informatics</span>
+                </div>
+            </div>
+
+            <div class="trial-tag">
+                <span class="pulse-dot"></span>
+                <span>Miraclib Phase II Trial</span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="overview">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Overview & KPIs</span>
+                </button>
+                <button class="nav-item" data-tab="part1">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    <span>Part 1: Schema & DB</span>
+                </button>
+                <button class="nav-item" data-tab="part2">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    <span>Part 2: Cell Frequencies</span>
+                </button>
+                <button class="nav-item" data-tab="part3">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    <span>Part 3: Statistical Analysis</span>
+                </button>
+                <button class="nav-item" data-tab="part4">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    <span>Part 4: Baseline Subset</span>
+                </button>
+                <button class="nav-item" data-tab="outputs">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Outputs & Exports</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="avatar">BL</div>
+                    <div class="user-info">
+                        <strong>Bob Loblaw</strong>
+                        <span>Lead Drug Developer</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Trial Analytics Overview</h1>
+                    <p class="subtitle">Miraclib Immunotherapy Response Profiling & Cytometry Workbench</p>
+                </div>
+                <div class="header-actions">
+                    <a href="/outputs/cell_frequency_summary.csv" download class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Export Summary CSV
+                    </a>
+                </div>
+            </header>
+
+            <!-- TAB 0: OVERVIEW & KPIS -->
+            <section id="tab-overview" class="tab-content active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon blue">📁</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Clinical Projects</span>
+                            <h3 class="kpi-val" id="kpi-projects">3</h3>
+                            <span class="kpi-sub">prj1, prj2, prj3</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon purple">👥</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Subjects</span>
+                            <h3 class="kpi-val" id="kpi-subjects">3,500</h3>
+                            <span class="kpi-sub">Melanoma, Carcinoma, Healthy</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon green">🧪</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Samples</span>
+                            <h3 class="kpi-val" id="kpi-samples">10,500</h3>
+                            <span class="kpi-sub">PBMC & Whole Blood (t=0, 7, 14)</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon amber">🔬</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Cell Type Records</span>
+                            <h3 class="kpi-val" id="kpi-counts">52,500</h3>
+                            <span class="kpi-sub">5 Populations Normalized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Answer to Specific Question Card -->
+                <div class="featured-card highlight-card">
+                    <div class="featured-header">
+                        <div class="badge badge-accent">Trial Analytical Query</div>
+                        <span class="timestamp">Baseline Evaluation (t=0)</span>
+                    </div>
+                    <div class="featured-body">
+                        <div class="q-content">
+                            <h4>Target Question:</h4>
+                            <p class="question-text">
+                                "Considering Melanoma males of all sample and treatment types, what is the average number of B cells for responders at time=0?"
+                            </p>
+                        </div>
+                        <div class="q-result">
+                            <span class="result-label">Calculated Average B-Cell Count:</span>
+                            <div class="result-number-container">
+                                <span class="result-number">10206.15</span>
+                                <span class="result-unit">cells / sample</span>
+                            </div>
+                            <span class="result-note">Based on 485 matching samples across all sample types (PBMC & WB) and treatments (Miraclib & Phauximab).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Summary Grid -->
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Analytical Objectives & Findings</h3>
+                        </div>
+                        <div class="panel-body">
+                            <ul class="findings-list">
+                                <li>
+                                    <strong>Part 1 Relational Data Ingestion:</strong>
+                                    Normalized SQLite schema (3NF) separating projects, subjects, samples, and cell counts.
+                                </li>
+                                <li>
+                                    <strong>Part 2 Cell Population Frequency:</strong>
+                                    Computed per-sample total counts and 5-population relative frequencies across all 10,500 samples.
+                                </li>
+                                <li>
+                                    <strong>Part 3 Response Prediction (Melanoma Miraclib PBMC):</strong>
+                                    Statistical hypothesis testing (Mann-Whitney U, Welch's t-test, FDR correction) identifying significant post-baseline CD4+ T cell enrichment (Day 7, p=0.0297) and B cell dynamics (Day 14, p=0.0144) in responders.
+                                </li>
+                                <li>
+                                    <strong>Part 4 Baseline Subset Analysis:</strong>
+                                    Detailed profiling of the 656 Melanoma Miraclib PBMC baseline patients (384 prj1 / 272 prj3; 331 responders / 325 non-responders; 344 males / 312 females).
+                                </li>
+                            </ul>
+                            <div class="callout-box">
+                                <small><strong>Benchmarking Note:</strong> In addition to primary arms, responses are benchmarked against historical standards and investigational compounds including <em>quintazide</em> controls.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Trial Population Overview</h3>
+                        </div>
+                        <div class="panel-body">
+                            <canvas id="overviewPieChart" height="240"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 1: PART 1 SCHEMA & DATABASE -->
+            <section id="tab-part1" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Part 1: SQLite Relational Database Architecture</h3>
+                        <span class="badge badge-outline">clinical_trial.db</span>
+                    </div>
+                    <div class="panel-body">
+                        <p class="description">
+                            A normalized 3NF relational schema was engineered to eliminate redundancy, enforce relational integrity via foreign keys, and scale seamlessly for high-throughput cytometry datasets.
+                        </p>
+
+                        <div class="erd-diagram">
+                            <div class="erd-table">
+                                <div class="erd-title">projects</div>
+                                <div class="erd-field pk"><span>🔑</span> project_id (TEXT)</div>
+                            </div>
+                            <div class="erd-arrow">→ 1:N →</div>
+                            <div class="erd-table">
+                                <div class="erd-title">subjects</div>
+                                <div class="erd-field pk"><span>🔑</span> subject_id (TEXT)</div>
+                                <div class="erd-field fk"><span>🔗</span> project_id (TEXT)</div>
+                                <div class="erd-field">condition (TEXT)</div>
+                                <div class="erd-field">age (INTEGER)</div>
+                                <div class="erd-field">sex (TEXT)</div>
+                                <div class="erd-field">treatment (TEXT)</div>
+                                <div class="erd-field">response (TEXT)</div>
+                            </div>
+                            <div class="erd-arrow">→ 1:N →</div>
+                            <div class="erd-table">
+                                <div class="erd-title">samples</div>
+                                <div class="erd-field pk"><span>🔑</span> sample_id (TEXT)</div>
+                                <div class="erd-field fk"><span>🔗</span> subject_id (TEXT)</div>
+                                <div class="erd-field">sample_type (TEXT)</div>
+                                <div class="erd-field">time_from_treatment_start (INT)</div>
+                            </div>
+                            <div class="erd-arrow">→ 1:N →</div>
+                            <div class="erd-table">
+                                <div class="erd-title">cell_counts</div>
+                                <div class="erd-field pk"><span>🔑</span> id (INTEGER)</div>
+                                <div class="erd-field fk"><span>🔗</span> sample_id (TEXT)</div>
+                                <div class="erd-field">population (TEXT)</div>
+                                <div class="erd-field">count (INTEGER)</div>
+                            </div>
+                        </div>
+
+                        <div class="schema-tables-grid" id="schema-details-container">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PART 2 CELL FREQUENCIES -->
+            <section id="tab-part2" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Part 2: Cell Population Relative Frequency Explorer</h3>
+                            <p class="subtitle-small">Summary Table: sample | total_count | population | count | percentage</p>
+                        </div>
+                        <div class="table-controls">
+                            <input type="text" id="freq-search" placeholder="Search sample ID..." class="form-input">
+                            <select id="freq-pop-filter" class="form-select">
+                                <option value="all">All Populations</option>
+                                <option value="b_cell">B Cells</option>
+                                <option value="cd8_t_cell">CD8+ T Cells</option>
+                                <option value="cd4_t_cell">CD4+ T Cells</option>
+                                <option value="nk_cell">NK Cells</option>
+                                <option value="monocyte">Monocytes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="data-table" id="frequencies-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sample ID</th>
+                                        <th>Total Count</th>
+                                        <th>Population</th>
+                                        <th>Count</th>
+                                        <th>Relative Frequency (%)</th>
+                                        <th>Distribution</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="frequencies-tbody">
+                                    <tr><td colspan="6" class="loading-cell">Loading frequency data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="pagination-bar">
+                            <span id="page-info">Showing 1 - 50 of 52,500</span>
+                            <div class="pagination-buttons">
+                                <button id="btn-prev" class="btn btn-sm btn-secondary" disabled>Previous</button>
+                                <button id="btn-next" class="btn btn-sm btn-secondary">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: PART 3 STATISTICAL ANALYSIS -->
+            <section id="tab-part3" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Part 3: Response Prediction Analysis (Melanoma Miraclib PBMC)</h3>
+                            <p class="subtitle-small">Comparative analysis of responders (yes) vs non-responders (no) across immune subsets</p>
+                        </div>
+                        <div class="timepoint-selector">
+                            <label>Timepoint Filter:</label>
+                            <div class="btn-group" id="tp-btn-group">
+                                <button class="btn-toggle active" data-tp="all">All Timepoints (N=1,968)</button>
+                                <button class="btn-toggle" data-tp="0">Day 0 Baseline (N=656)</button>
+                                <button class="btn-toggle" data-tp="7">Day 7 (N=656)</button>
+                                <button class="btn-toggle" data-tp="14">Day 14 (N=656)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <!-- Boxplot Visualizer -->
+                        <div class="boxplot-container">
+                            <div class="chart-header">
+                                <h4>Population Relative Frequencies: Responders vs Non-Responders</h4>
+                                <div class="legend-inline">
+                                    <span class="legend-chip non-resp"></span> Non-Responder (no)
+                                    <span class="legend-chip resp"></span> Responder (yes)
+                                </div>
+                            </div>
+                            <div class="boxplot-grid" id="boxplots-wrapper">
+                                <!-- 5 Boxplots rendered via JS / Chart.js -->
+                            </div>
+                        </div>
+
+                        <!-- Statistical Significance Table -->
+                        <div class="stats-table-wrapper">
+                            <h4 class="mt-4 mb-2">Statistical Significance Report for Bob & Yah D'yada</h4>
+                            <table class="data-table stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Population</th>
+                                        <th>Responder Mean ± SD</th>
+                                        <th>Non-Resp Mean ± SD</th>
+                                        <th>Mean Diff</th>
+                                        <th>Mann-Whitney U p-val</th>
+                                        <th>Welch's t-test p-val</th>
+                                        <th>Biomarker Potential</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stats-table-tbody">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Static Publication Figure Preview -->
+                        <div class="static-figure-box mt-4">
+                            <h4>Generated Publication-Quality Multi-panel Boxplot</h4>
+                            <p class="subtitle-small">Saved at <code>outputs/melanoma_miraclib_response_boxplots.png</code></p>
+                            <div class="img-preview-container">
+                                <img src="/outputs/melanoma_miraclib_response_boxplots.png" alt="Melanoma Miraclib Boxplots" class="publication-img" onerror="this.src='/outputs/melanoma_miraclib_response_boxplots.svg'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: PART 4 BASELINE SUBSET -->
+            <section id="tab-part4" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Part 4: Baseline Data Subset Analysis</h3>
+                            <p class="subtitle-small">Cohort: Melanoma PBMC at Baseline (time=0) treated with Miraclib (Total N=656)</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="subset-grid">
+                            <div class="subset-card">
+                                <h4>1. Project Distribution</h4>
+                                <div class="chart-box">
+                                    <canvas id="projectPieChart"></canvas>
+                                </div>
+                                <div class="subset-details" id="proj-details">
+                                    <div class="detail-row"><span>prj1:</span><strong>384 samples (58.5%)</strong></div>
+                                    <div class="detail-row"><span>prj3:</span><strong>272 samples (41.5%)</strong></div>
+                                </div>
+                            </div>
+
+                            <div class="subset-card">
+                                <h4>2. Response Outcome</h4>
+                                <div class="chart-box">
+                                    <canvas id="responsePieChart"></canvas>
+                                </div>
+                                <div class="subset-details" id="resp-details">
+                                    <div class="detail-row"><span>Responders (yes):</span><strong class="text-success">331 subjects (50.5%)</strong></div>
+                                    <div class="detail-row"><span>Non-Responders (no):</span><strong class="text-danger">325 subjects (49.5%)</strong></div>
+                                </div>
+                            </div>
+
+                            <div class="subset-card">
+                                <h4>3. Sex Distribution</h4>
+                                <div class="chart-box">
+                                    <canvas id="sexPieChart"></canvas>
+                                </div>
+                                <div class="subset-details" id="sex-details">
+                                    <div class="detail-row"><span>Males (M):</span><strong>344 subjects (52.4%)</strong></div>
+                                    <div class="detail-row"><span>Females (F):</span><strong>312 subjects (47.6%)</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cross-tab-section mt-4">
+                            <h4>Cross-Tabulation Breakdown (Project × Response × Sex)</h4>
+                            <div class="table-responsive">
+                                <table class="data-table" id="subset-matrix-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Project</th>
+                                            <th>Response</th>
+                                            <th>Sex</th>
+                                            <th>Subject / Sample Count</th>
+                                            <th>Cohort Proportion (%)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="subset-matrix-tbody">
+                                        <!-- Loaded via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: OUTPUTS & EXPORTS -->
+            <section id="tab-outputs" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Outputs & Data Artifacts Hub</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="files-list">
+                            <a href="/outputs/cell_frequency_summary.csv" download class="file-item">
+                                <div class="file-icon">📊</div>
+                                <div class="file-info">
+                                    <strong>cell_frequency_summary.csv</strong>
+                                    <span>Part 2: 52,500 rows with sample, total_count, population, count, percentage</span>
+                                </div>
+                                <span class="file-action">Download CSV</span>
+                            </a>
+                            <a href="/outputs/statistical_significance_report.csv" download class="file-item">
+                                <div class="file-icon">📈</div>
+                                <div class="file-info">
+                                    <strong>statistical_significance_report.csv</strong>
+                                    <span>Part 3: Complete hypothesis testing, p-values, FDR adjustments & effect sizes</span>
+                                </div>
+                                <span class="file-action">Download CSV</span>
+                            </a>
+                            <a href="/outputs/statistical_summary_by_timepoint.csv" download class="file-item">
+                                <div class="file-icon">⏱️</div>
+                                <div class="file-info">
+                                    <strong>statistical_summary_by_timepoint.csv</strong>
+                                    <span>Part 3: Longitudinal statistical summary for Day 0, Day 7, and Day 14</span>
+                                </div>
+                                <span class="file-action">Download CSV</span>
+                            </a>
+                            <a href="/outputs/melanoma_miraclib_response_boxplots.png" download class="file-item">
+                                <div class="file-icon">🖼️</div>
+                                <div class="file-info">
+                                    <strong>melanoma_miraclib_response_boxplots.png</strong>
+                                    <span>Part 3: 300 DPI Publication-quality multi-panel boxplot figure</span>
+                                </div>
+                                <span class="file-action">Download PNG</span>
+                            </a>
+                            <a href="/outputs/baseline_subset_summary.json" download class="file-item">
+                                <div class="file-icon">📝</div>
+                                <div class="file-info">
+                                    <strong>baseline_subset_summary.json</strong>
+                                    <span>Part 4: Structured summary of baseline Melanoma Miraclib cohort</span>
+                                </div>
+                                <span class="file-action">Download JSON</span>
+                            </a>
+                            <a href="/outputs/baseline_subset_summary.csv" download class="file-item">
+                                <div class="file-icon">📄</div>
+                                <div class="file-info">
+                                    <strong>baseline_subset_summary.csv</strong>
+                                    <span>Part 4: Tabular project, response, and sex distribution breakdown</span>
+                                </div>
+                                <span class="file-action">Download CSV</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

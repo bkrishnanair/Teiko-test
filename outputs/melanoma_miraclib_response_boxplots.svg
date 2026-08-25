@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="600" y="35" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">Loblaw Bio: Immune Cell Population Frequencies (Melanoma Miraclib PBMC)</text>
+<g transform="translate(50,70)">
+<rect width="190" height="280" fill="#f8f9fa" stroke="#dee2e6" rx="6"/>
+<text x="95.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#333">B Cells</text>
+<line x1="55" y1="154.79979600000001" x2="55" y2="192.72565600000001" stroke="#333" stroke-width="1.5"/>
+<line x1="55" y1="231.75688" x2="55" y2="208.792452" stroke="#333" stroke-width="1.5"/>
+<rect x="35" y="192.72565600000001" width="40" height="16.066795999999982" fill="#e74c3c" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="35" y1="200.84642" x2="75" y2="200.84642" stroke="#111" stroke-width="2.5"/>
+<text x="55" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Non-Resp</text>
+<line x1="130" y1="139.538024" x2="130" y2="192.536428" stroke="#333" stroke-width="1.5"/>
+<line x1="130" y1="230.504768" x2="130" y2="210.812176" stroke="#333" stroke-width="1.5"/>
+<rect x="110" y="192.536428" width="40" height="18.275747999999993" fill="#2ecc71" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="110" y1="202.270888" x2="150" y2="202.270888" stroke="#111" stroke-width="2.5"/>
+<text x="130" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Resp</text>
+</g>
+<g transform="translate(270,70)">
+<rect width="190" height="280" fill="#f8f9fa" stroke="#dee2e6" rx="6"/>
+<text x="95.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#333">CD8+ T Cells</text>
+<line x1="55" y1="87.77412000000001" x2="55" y2="128.506076" stroke="#333" stroke-width="1.5"/>
+<line x1="55" y1="195.333316" x2="55" y2="152.597236" stroke="#333" stroke-width="1.5"/>
+<rect x="35" y="128.506076" width="40" height="24.091160000000002" fill="#e74c3c" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="35" y1="141.58773200000002" x2="75" y2="141.58773200000002" stroke="#111" stroke-width="2.5"/>
+<text x="55" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Non-Resp</text>
+<line x1="130" y1="79.33521200000001" x2="130" y2="127.943532" stroke="#333" stroke-width="1.5"/>
+<line x1="130" y1="194.858216" x2="130" y2="154.55682000000002" stroke="#333" stroke-width="1.5"/>
+<rect x="110" y="127.943532" width="40" height="26.61328800000001" fill="#2ecc71" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="110" y1="141.08791200000002" x2="150" y2="141.08791200000002" stroke="#111" stroke-width="2.5"/>
+<text x="130" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Resp</text>
+</g>
+<g transform="translate(490,70)">
+<rect width="190" height="280" fill="#f8f9fa" stroke="#dee2e6" rx="6"/>
+<text x="95.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#333">CD4+ T Cells</text>
+<line x1="55" y1="58.935024" x2="55" y2="107.25779600000001" stroke="#333" stroke-width="1.5"/>
+<line x1="55" y1="175.399168" x2="55" y2="134.06983200000002" stroke="#333" stroke-width="1.5"/>
+<rect x="35" y="107.25779600000001" width="40" height="26.812036000000006" fill="#e74c3c" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="35" y1="121.369572" x2="75" y2="121.369572" stroke="#111" stroke-width="2.5"/>
+<text x="55" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Non-Resp</text>
+<line x1="130" y1="43.87911600000001" x2="130" y2="104.200884" stroke="#333" stroke-width="1.5"/>
+<line x1="130" y1="177.3131" x2="130" y2="131.95748799999998" stroke="#333" stroke-width="1.5"/>
+<rect x="110" y="104.200884" width="40" height="27.75660399999998" fill="#2ecc71" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="110" y1="119.117744" x2="150" y2="119.117744" stroke="#111" stroke-width="2.5"/>
+<text x="130" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Resp</text>
+</g>
+<g transform="translate(710,70)">
+<rect width="190" height="280" fill="#f8f9fa" stroke="#dee2e6" rx="6"/>
+<text x="95.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#333">NK Cells</text>
+<line x1="55" y1="118.971704" x2="55" y2="169.736648" stroke="#333" stroke-width="1.5"/>
+<line x1="55" y1="217.490484" x2="55" y2="190.35044" stroke="#333" stroke-width="1.5"/>
+<rect x="35" y="169.736648" width="40" height="20.61379199999999" fill="#e74c3c" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="35" y1="180.803428" x2="75" y2="180.803428" stroke="#111" stroke-width="2.5"/>
+<text x="55" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Non-Resp</text>
+<line x1="130" y1="111.813312" x2="130" y2="170.80722" stroke="#333" stroke-width="1.5"/>
+<line x1="130" y1="221.730796" x2="130" y2="192.960536" stroke="#333" stroke-width="1.5"/>
+<rect x="110" y="170.80722" width="40" height="22.15331599999999" fill="#2ecc71" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="110" y1="181.962872" x2="150" y2="181.962872" stroke="#111" stroke-width="2.5"/>
+<text x="130" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Resp</text>
+</g>
+<g transform="translate(930,70)">
+<rect width="190" height="280" fill="#f8f9fa" stroke="#dee2e6" rx="6"/>
+<text x="95.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#333">Monocytes</text>
+<line x1="55" y1="103.39961600000001" x2="55" y2="148.68858" stroke="#333" stroke-width="1.5"/>
+<line x1="55" y1="201.763108" x2="55" y2="171.228968" stroke="#333" stroke-width="1.5"/>
+<rect x="35" y="148.68858" width="40" height="22.540388000000007" fill="#e74c3c" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="35" y1="160.23066799999998" x2="75" y2="160.23066799999998" stroke="#111" stroke-width="2.5"/>
+<text x="55" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Non-Resp</text>
+<line x1="130" y1="89.446" x2="130" y2="148.728072" stroke="#333" stroke-width="1.5"/>
+<line x1="130" y1="207.683344" x2="130" y2="173.154804" stroke="#333" stroke-width="1.5"/>
+<rect x="110" y="148.728072" width="40" height="24.426732000000015" fill="#2ecc71" fill-opacity="0.6" stroke="#333" stroke-width="1.5" rx="2"/>
+<line x1="110" y1="161.561208" x2="150" y2="161.561208" stroke="#111" stroke-width="2.5"/>
+<text x="130" y="265" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Resp</text>
+</g>
+</svg>

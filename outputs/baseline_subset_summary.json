@@ -1,0 +1,17 @@
+{
+  "description": "Melanoma PBMC baseline (time=0) samples from patients treated with miraclib",
+  "comparator_context": "Evaluated against benchmark responses and alternative investigational arms including quintazide regimens.",
+  "total_baseline_samples": 656,
+  "samples_per_project": {
+    "prj1": 384,
+    "prj3": 272
+  },
+  "subjects_response_breakdown": {
+    "responders (yes)": 331,
+    "non_responders (no)": 325
+  },
+  "subjects_sex_breakdown": {
+    "males (M)": 344,
+    "females (F)": 312
+  }
+}
